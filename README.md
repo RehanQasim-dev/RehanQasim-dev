@@ -2,7 +2,7 @@
 
 **AI Compiler Engineer at 10xEngineers.** I make AI models run faster on RISC-V CPUs and custom AI accelerators.
 
-I work across GEMM, GEMV and attention kernels, compiler and runtime infrastructure and hardware profiling tooling. Most of my public work lands in [llama.cpp](https://github.com/ggml-org/llama.cpp), for both the RISC-V Vector extension and the Esperanto ET-SoC-1 manycore accelerator.
+My work sits between the model and the silicon, spanning GEMM, GEMV and attention kernels, compiler and runtime infrastructure and hardware profiling tooling. Most of my public work lands in [llama.cpp](https://github.com/ggml-org/llama.cpp), for both the RISC-V Vector extension and the Esperanto ET-SoC-1 manycore accelerator.
 
 Before this I designed hardware. My undergraduate thesis ([RISC-V-GEMM-Coprocessor-for-Edge-AI](https://github.com/RehanQasim-dev/RISC-V-GEMM-Coprocessor-for-Edge-AI)) was a 3-stage pipelined RV32IMZicsr core with a loosely coupled 16x16 systolic-array GEMM coprocessor in SystemVerilog on an Artix-7 FPGA, reaching up to 142x speedup over the scalar core (3,119 vs 442,800 cycles on 60x60 GEMM).
 

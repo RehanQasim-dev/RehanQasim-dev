@@ -2,22 +2,14 @@
 
 **AI Compiler Engineer at 10xEngineers.** I make AI models run faster on RISC-V CPUs and custom AI accelerators.
 
-My work sits between the model and the silicon. Hand-written GEMM, GEMV and attention kernels,
-the compiler and firmware infrastructure around them, and the profiling tooling needed to know
-whether any of it actually helped. Most of it lands in [llama.cpp](https://github.com/ggml-org/llama.cpp),
-either for the RISC-V Vector extension or for the Esperanto ET-SoC-1 manycore accelerator.
+My work sits between the model and the silicon, spanning GEMM, GEMV and attention kernels, compiler and runtime infrastructure and hardware profiling tooling. Most of my public work lands in [llama.cpp](https://github.com/ggml-org/llama.cpp), for both the RISC-V Vector extension and the Esperanto ET-SoC-1 manycore accelerator.
 
-Before this I designed hardware. My undergraduate thesis was a 3-stage pipelined RV32IMZicsr core
-with a loosely coupled 16x16 systolic-array GEMM coprocessor in SystemVerilog on an Artix-7 FPGA,
-142x faster than the scalar core on a 60x60 GEMM. That is still the lens I bring to software work,
-measure the machine first, then write the kernel it wants.
+Before this I designed hardware. My undergraduate thesis ([RISC-V-GEMM-Coprocessor-for-Edge-AI](https://github.com/RehanQasim-dev/RISC-V-GEMM-Coprocessor-for-Edge-AI)) was a 3-stage pipelined RV32IMZicsr core with a loosely coupled 16x16 systolic-array GEMM coprocessor in SystemVerilog on an Artix-7 FPGA, reaching up to 142x speedup over the scalar core (3,119 vs 442,800 cycles on 60x60 GEMM). That is still the lens I bring to software work, measuring the hardware first and fixing the layer that limits it.
 
-- Speaking at [RISC-V Summit Europe 2026](https://cfp.riscv-europe.org/eu-summit-2026/talk/TX9SGW/)
-  on *Optimizing Llama.cpp and GGML for RISC-V Vector (RVV)*, with Taimur Ahmad
-- Interested in LLM inference, compilers for AI accelerators, computer architecture and
-  hardware-software co-design
-- BS Electrical Engineering, UET Lahore, rank 1 of 200, six gold medals
-- [LinkedIn](https://www.linkedin.com/in/rehan-qasim-bhatti) and [email](mailto:rehanbhatti0317@gmail.com)
+- Equal-contribution first author of *Optimizing Llama.cpp and GGML for RISC-V Vector (RVV)*, extended abstract selected for a talk at [RISC-V Summit Europe 2026](https://cfp.riscv-europe.org/eu-summit-2026/talk/TX9SGW/) ([paper](https://cfp.riscv-europe.org/media/eu-summit-2026/submissions/TX9SGW/resources/RISC_V_Summit_Europe_Copnt98.pdf), [slides](https://riscv-europe.org/summit/2026/media/proceedings/2026-06-11-RISC-V-Summit-Europe-17h00-AHMAD-slides.pdf), [video](https://www.youtube.com/watch?v=6RvU5BbWlTc))
+- Interested in ML systems, model inference and serving, memory and storage hierarchies, ML compilers and computer architecture
+- B.Sc. Electrical Engineering (Honours), UET Lahore, CGPA 3.902/4.00, rank 1/~200, six Gold Medals
+- [LinkedIn](https://www.linkedin.com/in/rehan-qasim-bhatti), [ORCID](https://orcid.org/0009-0002-8551-9671) and [email](mailto:rehanbhatti0317@gmail.com)
 
 ## Contributions
 
@@ -26,7 +18,7 @@ Pull requests opened from my work account (`rehan-10xengineer`) commit under thi
 
 ### RISC-V Vector (RVV) CPU backend, RISE project
 
-RISE RFP RP-014, *Optimizing Llama.cpp and GGML for RVV*, a two person effort with
+RISE RFP RP-014, *Optimizing Llama.cpp and GGML for RVV*, a two-person effort with
 [Taimur Ahmad](https://github.com/taimur-10x). Merged upstream in `ggml-org/llama.cpp`:
 
 - [`3c7450cee`](https://github.com/ggml-org/llama.cpp/commit/3c7450cee1335eef6f8091fa0498e875249e5595) extend RVV quantization vec dot to higher VLENs ([#22754](https://github.com/ggml-org/llama.cpp/pull/22754)), author
@@ -38,29 +30,34 @@ RISE RFP RP-014, *Optimizing Llama.cpp and GGML for RVV*, a two person effort wi
 - [`d34d5ca1e`](https://github.com/ggml-org/llama.cpp/commit/d34d5ca1e9d06d18382feb0cfb6d9d105c86272d) RVV support for llamafile sgemm kernels ([#18199](https://github.com/ggml-org/llama.cpp/pull/18199)), co-author
 - [`f716588e6`](https://github.com/ggml-org/llama.cpp/commit/f716588e63224b2f33bb5d13b397fbcfabefa888) extended support for RVV floating-point kernels ([#17318](https://github.com/ggml-org/llama.cpp/pull/17318)), co-author
 
-Merged in the [RISE fork](https://github.com/riseproject-dev/llama.cpp) while upstream review continues:
+Merged in the [RISE fork](https://github.com/riseproject-dev/llama.cpp) or open upstream:
 
 - [`d19cdcfac`](https://github.com/riseproject-dev/llama.cpp/commit/d19cdcfac) extend RVV GEMM and GEMV to other VLENs ([fork #8](https://github.com/riseproject-dev/llama.cpp/pull/8), upstream [#20723](https://github.com/ggml-org/llama.cpp/pull/20723)), co-author
 - [`cd8ed55a7`](https://github.com/riseproject-dev/llama.cpp/commit/cd8ed55a7) tests and performance benchmarks for the floating-point kernels, with the CMake wiring to build them ([fork #2](https://github.com/riseproject-dev/llama.cpp/pull/2)), author
+- [#23745](https://github.com/ggml-org/llama.cpp/pull/23745) RVV repack GEMM and GEMV for Q3_K and Q6_K (open upstream), co-author
 
 I also wrote the founding commit of [llama.cpp-validation](https://github.com/riseproject-dev/llama.cpp-validation),
 the RISC-V cross-compilation toolchain and the initial test and benchmark suite for these kernels.
 
 ### Esperanto ET-SoC-1 backend (ggml-et)
 
-Matrix-engine GEMM and GEMV kernels for a 1088-core RISC-V accelerator, across quantized and
-floating-point formats, reworking both the prefill and decode paths.
+Matrix-engine GEMM and GEMV kernels for the Esperanto ET-SoC-1 manycore RISC-V accelerator (32 compute core groups, 1,024 compute cores), across quantized and floating-point formats, reworking both the prefill and decode paths.
 
 - [`082b326fc`](https://github.com/ggml-org/llama.cpp/commit/082b326fc76f6e9bbb835b3920a3022bfdb6691c) initial ET backend ([#24179](https://github.com/ggml-org/llama.cpp/pull/24179)), co-author
 - [`234272cb8`](https://github.com/aifoundry-org/llama.cpp/commit/234272cb8) Q8_0 matrix-engine GEMM kernel for prefill, 6.15x to 9.54x prefill over the vector-unit path ([fork #25](https://github.com/aifoundry-org/llama.cpp/pull/25)), author
 
-Open upstream, measured on Llama-3.2-1B-Instruct against the vector-unit path:
+Open and draft upstream PRs, measured on Llama-3.2-1B-Instruct against upstream `master`:
 
-- [#26323](https://github.com/ggml-org/llama.cpp/pull/26323) Q4_0 matrix-engine GEMM for prefill, 3.10x to 3.69x
-- [#26326](https://github.com/ggml-org/llama.cpp/pull/26326) Q8_0 matrix-engine GEMM for prefill, 6.15x to 9.54x
-- [#26327](https://github.com/ggml-org/llama.cpp/pull/26327) F16 GEMM and GEMV, 7.41x to 16.47x prefill and 2.23x decode
-- [#26328](https://github.com/ggml-org/llama.cpp/pull/26328) F32 GEMM and GEMV, 1.13x to 1.52x prefill and 1.92x decode
+- [#26323](https://github.com/ggml-org/llama.cpp/pull/26323) Q4_0 matrix-engine GEMM for prefill, 3.10x to 3.69x over the vector-unit path
+- [#26326](https://github.com/ggml-org/llama.cpp/pull/26326) Q8_0 matrix-engine GEMM for prefill, 6.15x to 9.54x over the vector-unit path (draft)
+- [#26327](https://github.com/ggml-org/llama.cpp/pull/26327) F16 GEMM and GEMV, 7.41x to 16.47x prefill and 2.23x decode (draft)
+- [#26328](https://github.com/ggml-org/llama.cpp/pull/26328) F32 GEMM and GEMV, 1.13x to 1.52x prefill for N >= 220 over prior tensor-engine GEMM and 1.92x decode (draft)
+
+## Profiling and Benchmarks
+
+- [et-kernel-profiler](https://github.com/RehanQasim-dev/et-kernel-profiler/tree/sample-stream-profiling) in-kernel hardware-counter profiling library for ET-SoC-1 reporting per-core-group compute activity, L1/L2 cache statistics and memory-channel bandwidth inside running kernels
+- [Memory-Latency-Microbench](https://github.com/RehanQasim-dev/Memory-Latency-Microbench) pointer-chasing microbenchmark with 2 MB huge pages measuring L1, L2 and DRAM access latencies on SpacemiT K1
 
 ## Tools
 
-C/C++, Python, RISC-V Assembly, SystemVerilog, MLIR, IREE, RVV intrinsics, PyTorch, llama.cpp, CMake, Perf, GDB, Vivado, QEMU
+C/C++, Python, CUDA, RISC-V Assembly, SystemVerilog, MLIR, IREE, Triton, RVV intrinsics, PyTorch, llama.cpp, vLLM, CMake, Perf, Valgrind, GDB, BCC, Vivado, QEMU

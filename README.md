@@ -2,9 +2,9 @@
 
 **AI Compiler Engineer at 10xEngineers.** I make AI models run faster on RISC-V CPUs and custom AI accelerators.
 
-My work sits between the model and the silicon, spanning GEMM, GEMV and attention kernels, compiler and runtime infrastructure and hardware profiling tooling. Most of my public work lands in [llama.cpp](https://github.com/ggml-org/llama.cpp), for both the RISC-V Vector extension and the Esperanto ET-SoC-1 manycore accelerator.
+I work across GEMM, GEMV and attention kernels, compiler and runtime infrastructure and hardware profiling tooling. Most of my public work lands in [llama.cpp](https://github.com/ggml-org/llama.cpp), for both the RISC-V Vector extension and the Esperanto ET-SoC-1 manycore accelerator.
 
-Before this I designed hardware. My undergraduate thesis ([RISC-V-GEMM-Coprocessor-for-Edge-AI](https://github.com/RehanQasim-dev/RISC-V-GEMM-Coprocessor-for-Edge-AI)) was a 3-stage pipelined RV32IMZicsr core with a loosely coupled 16x16 systolic-array GEMM coprocessor in SystemVerilog on an Artix-7 FPGA, reaching up to 142x speedup over the scalar core (3,119 vs 442,800 cycles on 60x60 GEMM). That is still the lens I bring to software work, measuring the hardware first and fixing the layer that limits it.
+Before this I designed hardware. My undergraduate thesis ([RISC-V-GEMM-Coprocessor-for-Edge-AI](https://github.com/RehanQasim-dev/RISC-V-GEMM-Coprocessor-for-Edge-AI)) was a 3-stage pipelined RV32IMZicsr core with a loosely coupled 16x16 systolic-array GEMM coprocessor in SystemVerilog on an Artix-7 FPGA, reaching up to 142x speedup over the scalar core (3,119 vs 442,800 cycles on 60x60 GEMM).
 
 - Equal-contribution first author of *Optimizing Llama.cpp and GGML for RISC-V Vector (RVV)*, extended abstract selected for a talk at [RISC-V Summit Europe 2026](https://cfp.riscv-europe.org/eu-summit-2026/talk/TX9SGW/) ([paper](https://cfp.riscv-europe.org/media/eu-summit-2026/submissions/TX9SGW/resources/RISC_V_Summit_Europe_Copnt98.pdf), [slides](https://riscv-europe.org/summit/2026/media/proceedings/2026-06-11-RISC-V-Summit-Europe-17h00-AHMAD-slides.pdf), [video](https://www.youtube.com/watch?v=6RvU5BbWlTc))
 - Interested in ML systems, model inference and serving, memory and storage hierarchies, ML compilers and computer architecture

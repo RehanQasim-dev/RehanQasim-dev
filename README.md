@@ -44,12 +44,12 @@ the RISC-V cross-compilation toolchain and the initial test and benchmark suite 
 Matrix-engine GEMM and GEMV kernels for the Esperanto ET-SoC-1 manycore RISC-V accelerator (32 compute core groups, 1,024 compute cores), across quantized and floating-point formats, reworking both the prefill and decode paths.
 
 - [`082b326fc`](https://github.com/ggml-org/llama.cpp/commit/082b326fc76f6e9bbb835b3920a3022bfdb6691c) initial ET backend ([#24179](https://github.com/ggml-org/llama.cpp/pull/24179)), co-author
-- [`234272cb8`](https://github.com/aifoundry-org/llama.cpp/commit/234272cb8) Q8_0 matrix-engine GEMM kernel for prefill, 6.15x to 9.54x prefill over the vector-unit path ([fork #25](https://github.com/aifoundry-org/llama.cpp/pull/25)), author
+- [`234272cb8`](https://github.com/aifoundry-org/llama.cpp/commit/234272cb8) Q8_0 matrix-engine GEMM kernel for prefill, 6.15x to 9.54x over the vector-unit path, or 9.57x to 11.53x with flash attention ([fork #25](https://github.com/aifoundry-org/llama.cpp/pull/25)), author
 
 Open and draft upstream PRs, measured on Llama-3.2-1B-Instruct against upstream `master`:
 
-- [#26323](https://github.com/ggml-org/llama.cpp/pull/26323) Q4_0 matrix-engine GEMM for prefill, 3.10x to 3.69x over the vector-unit path
-- [#26326](https://github.com/ggml-org/llama.cpp/pull/26326) Q8_0 matrix-engine GEMM for prefill, 6.15x to 9.54x over the vector-unit path (draft)
+- [#26323](https://github.com/ggml-org/llama.cpp/pull/26323) Q4_0 matrix-engine GEMM rewrite for prefill, 3.10x to 3.69x over `master`'s initial matrix-engine kernel (6.82x to 7.78x over the vector-unit baseline with flash attention)
+- [#26326](https://github.com/ggml-org/llama.cpp/pull/26326) Q8_0 matrix-engine GEMM for prefill, 6.15x to 9.54x over the vector-unit path (9.57x to 11.53x with flash attention, draft)
 - [#26327](https://github.com/ggml-org/llama.cpp/pull/26327) F16 GEMM and GEMV, 7.41x to 16.47x prefill and 2.23x decode (draft)
 - [#26328](https://github.com/ggml-org/llama.cpp/pull/26328) F32 GEMM and GEMV, 1.13x to 1.52x prefill for N >= 220 over prior tensor-engine GEMM and 1.92x decode (draft)
 
